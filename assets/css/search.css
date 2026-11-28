@@ -11,8 +11,6 @@
   justify-content: center;
   padding: clamp(12px, 9vh, 96px) 12px 12px;
   background: rgb(5 24 36 / 0.5);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
 }
 .s-overlay[hidden] {
   display: none;
@@ -23,29 +21,12 @@
   width: min(100%, 44rem);
   max-height: min(100%, 38rem);
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, #ffffff 55%, transparent);
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
-  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.55);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35);
   color: var(--text);
   font-family: var(--font-ui);
-}
-:root[data-theme="dark"] .s-dialog {
-  border-color: rgb(255 255 255 / 0.12);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .s-dialog {
-    border-color: rgb(255 255 255 / 0.12);
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .s-dialog {
-    background: var(--surface);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
 }
 .s-bar {
   display: flex;
