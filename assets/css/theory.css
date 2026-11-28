@@ -26,11 +26,9 @@
   font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
 }
 .t-head__kicker {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: var(--text-faint);
-  font: 600 0.8125rem/1 var(--font-ui);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 500 0.9375rem/1.2 var(--font-ui);
 }
 .t-head__summary {
   max-width: 40rem;
@@ -375,9 +373,7 @@
 }
 .dcard__kicker {
   color: var(--brand);
-  font: 650 0.6875rem/1.2 var(--font-ui);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font: 500 0.8125rem/1.2 var(--font-ui);
 }
 .dcard strong {
   font: 600 1.0625rem/1.25 var(--font-display);
@@ -456,11 +452,9 @@
 
 /* ---- Theory index -------------------------------------------------------- */
 .t-regions .row .t-region__no {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   color: var(--text-faint);
-  font: 650 0.6875rem/1 var(--font-ui);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font: 500 0.8125rem/1 var(--font-ui);
 }
 .t-regions .row .t-region__facts {
   color: var(--text-faint);
@@ -730,54 +724,14 @@ label.t-item__label {
   }
 }
 
-/* ---- Glass: the reading panels sit on a soft coloured field ---------------
-   The field gives the translucent panel something to blur, which is what makes it read as glass
-   and keeps the text on a calm, higher-contrast surface. */
-body[data-page]::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(46rem 34rem at 88% -6%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%),
-    radial-gradient(40rem 30rem at -8% 34%, color-mix(in srgb, #2f9fc6 26%, transparent), transparent 70%),
-    radial-gradient(44rem 32rem at 62% 108%, color-mix(in srgb, var(--ok) 20%, transparent), transparent 70%),
-    var(--bg);
-}
-.t-glass,
+/* ---- Reading panels -------------------------------------------------------- */
 .t-body,
 .t-regions,
 .t-checklist,
 .t-about {
-  --glass: color-mix(in srgb, var(--surface) 76%, transparent);
-  border: 1px solid color-mix(in srgb, #ffffff 62%, transparent);
-  border-radius: 22px;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.7),
-    0 18px 48px -18px rgb(9 66 96 / 0.35);
-}
-:root[data-theme="dark"] .t-body,
-:root[data-theme="dark"] .t-regions,
-:root[data-theme="dark"] .t-checklist,
-:root[data-theme="dark"] .t-about {
-  border-color: rgb(255 255 255 / 0.1);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.08),
-    0 18px 48px -18px rgb(0 0 0 / 0.6);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .t-body,
-  :root:not([data-theme="light"]) .t-regions,
-  :root:not([data-theme="light"]) .t-checklist,
-  :root:not([data-theme="light"]) .t-about {
-    border-color: rgb(255 255 255 / 0.1);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.08),
-      0 18px 48px -18px rgb(0 0 0 / 0.6);
-  }
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
 }
 .t-body,
 .t-checklist,
@@ -786,7 +740,6 @@ body[data-page]::before {
 }
 .t-regions {
   padding: 4px clamp(20px, 3vw, 36px);
-  border-bottom: 1px solid color-mix(in srgb, #ffffff 62%, transparent);
 }
 .t-regions .row:first-child {
   border-top: 0;
@@ -797,59 +750,13 @@ body[data-page]::before {
 .t-about > * {
   max-width: 44rem;
 }
-/* Panels inside the glass stay solid so small print keeps its contrast */
-.t-body .callout,
-.t-body .t-obj,
-.t-body .t-banner,
-.t-body .dcard {
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-}
-.t-body .callout--clinical {
-  background: color-mix(in srgb, var(--marker) 6%, var(--surface));
-}
-.t-body .callout--key {
-  background: color-mix(in srgb, var(--brand) 6%, var(--surface));
-}
-.t-body .callout--dental {
-  background: color-mix(in srgb, var(--ok) 6%, var(--surface));
-}
 .t-body .t-sec:first-of-type,
 .t-body > .t-sec:first-child {
   border-top: 0;
 }
-.t-toc__d {
-  --glass: color-mix(in srgb, var(--surface) 76%, transparent);
-}
 @media (max-width: 959px) {
   .t-toc__d {
-    background: var(--glass);
-    -webkit-backdrop-filter: blur(20px) saturate(170%);
-    backdrop-filter: blur(20px) saturate(170%);
-  }
-  .t-body,
-  .t-checklist,
-  .t-about {
-    border-radius: 18px;
-  }
-}
-/* If the browser has no backdrop blur, or transparency is switched off, use solid panels */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .t-body,
-  .t-regions,
-  .t-checklist,
-  .t-about {
     background: var(--surface);
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .t-body,
-  .t-regions,
-  .t-checklist,
-  .t-about,
-  .t-toc__d {
-    background: var(--surface);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 }
 
@@ -920,10 +827,8 @@ body[data-page]::before {
   padding: 5px 8px 5px 14px;
   border: 1px solid var(--line-strong);
   border-radius: 24px;
-  background: color-mix(in srgb, var(--surface) 96%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 8px 24px -12px rgb(9 66 96 / 0.45);
+  background: var(--surface);
+  box-shadow: 0 0 0 10px var(--surface);
   font-family: var(--font-ui);
 }
 .t-find[hidden] {
@@ -931,7 +836,7 @@ body[data-page]::before {
 }
 .t-find:focus-within {
   border-color: var(--brand);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent), 0 8px 24px -12px rgb(9 66 96 / 0.45);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent), 0 0 0 10px var(--surface);
 }
 .t-find__icon {
   flex: none;
@@ -1060,13 +965,9 @@ mark.t-hit.is-current {
   outline-offset: 2px;
 }
 .t-dir__tab {
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: var(--brand);
-  color: #fff;
-  font: 650 0.8125rem/1.2 var(--font-ui);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  padding: 5px 6px;
+  color: var(--text);
+  font: 600 0.9375rem/1.2 var(--font-ui);
 }
 .t-dir__hint {
   color: var(--text-soft);

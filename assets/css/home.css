@@ -2,13 +2,6 @@
    Home page: hero plate, diagram index, resources, about
    ========================================================================== */
 
-.eyebrow {
-  margin-bottom: 18px;
-  color: var(--text-soft);
-  font: 600 0.8125rem/1.2 var(--font-ui);
-  letter-spacing: 0.02em;
-}
-
 /* ---- Hero ---------------------------------------------------------------- */
 .hero {
   padding-block: clamp(36px, 6vw, 80px) clamp(40px, 6vw, 72px);
@@ -55,7 +48,7 @@
   max-width: 440px;
   justify-self: center;
 }
-/* The plate: white paper in a thin frame with a mat, like a figure in a printed atlas */
+/* Hero figure: white paper in a thin frame */
 .plate-frame {
   position: relative;
   aspect-ratio: var(--ar, 4 / 5);
